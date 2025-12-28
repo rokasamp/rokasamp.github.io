@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROKA Asset Tracker</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700;900&display=swap');
+        body { background-color: #000; color: white; font-family: 'Roboto', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; text-align: center; }
+        .container { width: 100%; max-width: 900px; padding: 20px; }
+        .header-title { color: #FFFF00; font-size: 2.5rem; margin-bottom: 20px; }
+        .sprite { width: 250px; height: auto; margin-bottom: 30px; }
+        .net-worth-label { color: #4A56E2; font-size: 1.8rem; font-weight: 900; margin-bottom: 10px; }
+        .net-worth-value { color: #FFFDD0; font-size: 3.5rem; font-weight: 900; margin-bottom: 60px; }
+        .assets-grid { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 40px; }
+        .asset-item { display: flex; align-items: center; gap: 12px; }
+        .asset-icon { width: 80px; height: auto; object-fit: contain; }
+        .asset-value { font-size: 1.8rem; font-weight: 700; }
+        /* Colors */
+        .cash { color: #2ecc71; }
+        .diamond { color: #e67e22; }
+        .minigun { color: #9b59b6; }
+        .houses { color: #7fbfff; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="header-title">ROKA Asset Tracker</h1>
+        <img src="sprite.webp" alt="Character" class="sprite">
+        <div class="net-worth-label">NET WORTH</div>
+        <div id="net-worth" class="net-worth-value">Loading...</div>
+
+        <div id="assets-grid" class="assets-grid">
+            </div>
+    </div>
+
+    <script>
+        // This function talks to your data.json file
+        fetch('data.json')
+            .then(response => response.json())
+            .then(data => {
+                // Update Net Worth
+                document.getElementById('net-worth').innerText = data.netWorth;
+
+                // Update Assets
+                const grid = document.getElementById('assets-grid');
+                grid.innerHTML = data.assets.map(asset => `
+                    <div class="asset-item">
+                        <img src="${asset.icon}" alt="${asset.name}" class="asset-icon">
+                        <span class="asset-value ${asset.colorClass}">${asset.value}</span>
+                    </div>
+                `).join('');
+            })
+            .catch(error => console.error('Error loading data:', error));
+    </script>
+</body>
+</html>

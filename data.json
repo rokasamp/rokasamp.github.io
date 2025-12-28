@@ -1,0 +1,29 @@
+{
+  "netWorth": "$410,000,000",
+  "assets": [
+    {
+      "name": "Cash",
+      "icon": "cash-register-12248_256.gif",
+      "value": "$260,000,000",
+      "colorClass": "cash"
+    },
+    {
+      "name": "Diamonds",
+      "icon": "diamond-11113_256.gif",
+      "value": "1192",
+      "colorClass": "diamond"
+    },
+    {
+      "name": "Minigun",
+      "icon": "pngegg.png",
+      "value": "412",
+      "colorClass": "minigun"
+    },
+    {
+      "name": "Houses",
+      "icon": "houses-4970_256.gif",
+      "value": "$18,000,000",
+      "colorClass": "houses"
+    }
+  ]
+}
